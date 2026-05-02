@@ -17,11 +17,5 @@ This is a simple web application designed to educate users about phishing attack
 1. Download the repository
 2. Open `index.html` in your browser
 
-## 🌐 Live Demo
-(Will be added after enabling GitHub Pages)
-
-## 📷 Screenshots
-(Add screenshots here later)
-
 ## 👤 Author
 Chandra Bhowmik
