@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishingNet: Phishing Awareness Training</title>
+    <meta name="description"
+        content="Interactive module to train and test your knowledge against phishing attacks and social engineering.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-shield-virus"></i>
+                <h2>PhishingNet</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="home"><i class="fa-solid fa-layer-group"></i> Home</li>
+                <li data-target="learn"><i class="fa-solid fa-book-open-reader"></i> Learn</li>
+                <li data-target="test"><i class="fa-solid fa-gamepad"></i> Test</li>
+                <li data-target="qa"><i class="fa-solid fa-comments"></i> Q&A</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+
+            <!-- HOME SECTION -->
+            <section id="home" class="section active">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1>Defend Against <span class="highlight">Phishing</span></h1>
+                        <p>Welcome to PhishingNet. Your ultimate interactive guide to understanding, recognizing, and
+                            preventing phishing and social engineering attacks.</p>
+                        <div class="overview-cards">
+                            <div class="glass-card small-card"
+                                onclick="document.querySelector('[data-target=\'learn\']').click()">
+                                <i class="fa-solid fa-book-open-reader"></i>
+                                <h3>Learn</h3>
+                                <p>Master the concepts.</p>
+                            </div>
+                            <div class="glass-card small-card"
+                                onclick="document.querySelector('[data-target=\'test\']').click()">
+                                <i class="fa-solid fa-gamepad"></i>
+                                <h3>Test</h3>
+                                <p>Verify your knowledge.</p>
+                            </div>
+                            <div class="glass-card small-card"
+                                onclick="document.querySelector('[data-target=\'qa\']').click()">
+                                <i class="fa-solid fa-comments"></i>
+                                <h3>Q&A</h3>
+                                <p>Clear your doubts.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="glass-card floating">
+                            <i class="fa-solid fa-user-shield icon-large"></i>
+                            <h3>Stay Secure</h3>
+                            <p>Knowledge is your best firewall.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEARN SECTION -->
+            <section id="learn" class="section">
+                <h2>Learn About Phishing</h2>
+                <p class="subtitle">Understand the attackers to defend your network.</p>
+
+                <div class="learn-content">
+                    <div class="glass-panel mb-2">
+                        <h3>What is Phishing?</h3>
+                        <p><strong>Definition:</strong> Phishing is a type of social engineering attack often used to
+                            steal user data, including login credentials and credit card numbers. It occurs when an
+                            attacker, masquerading as a trusted entity, dupes a victim into opening an email, instant
+                            message, or text message.</p>
+                    </div>
+
+                    <h3>Types of Phishing Attacks <span
+                            style="font-size: 1rem; color: var(--accent); font-weight: normal; margin-left: 10px;">(Click
+                            for details)</span></h3>
+                    <div class="cards-container mb-2">
+                        <div class="glass-card interactive-card" onclick="openModal('email')">
+                            <div class="card-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <h3>Email Phishing</h3>
+                            <p>Mass-sent emails pretending to be from legitimate organizations.</p>
+                        </div>
+                        <div class="glass-card interactive-card" onclick="openModal('spear')">
+                            <div class="card-icon"><i class="fa-solid fa-fish-fins"></i></div>
+                            <h3>Spear Phishing</h3>
+                            <p>Highly targeted attacks aimed at specific individuals.</p>
+                        </div>
+                        <div class="glass-card interactive-card" onclick="openModal('whaling')">
+                            <div class="card-icon"><i class="fa-solid fa-anchor"></i></div>
+                            <h3>Whaling</h3>
+                            <p>Spear phishing directly targeting high-level executives.</p>
+                        </div>
+                        <div class="glass-card interactive-card" onclick="openModal('smishing')">
+                            <div class="card-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                            <h3>Smishing & Vishing</h3>
+                            <p>Phishing conducted via SMS (Smishing) or Voice calls.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout mb-2">
+                        <div class="glass-panel">
+                            <h3>Deconstruct a Phishing Email</h3>
+                            <p>Hover over the highlighted elements below to learn the anatomy of an attack:</p>
+
+                            <div class="simulated-email">
+                                <div class="email-header">
+                                    <div><strong>From:</strong> IT Support &lt;<span class="red-flag"
+                                            data-tooltip="Domain is 'admin-update.net' instead of your company domain.">support@admin-update.net</span>&gt;
+                                    </div>
+                                    <div><strong>Subject:</strong> <span class="red-flag"
+                                            data-tooltip="Creates panic so you act without thinking.">URGENT: Password
+                                            Expiry in 2 Hours</span></div>
+                                </div>
+                                <div class="email-body">
+                                    <p>Dear <span class="red-flag"
+                                            data-tooltip="No personalization name is used.">Employee</span>,</p>
+                                    <p>Your password is set to expire. To prevent account lockout, verify your
+                                        credentials.</p>
+                                    <a href="#" class="fake-btn red-flag"
+                                        data-tooltip="Link leads to a malicious harvesting page.">Keep My Password</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel">
+                            <h3>5 Steps to Prevent Phishing</h3>
+                            <ul class="feature-list">
+                                <li><i class="fa-solid fa-1"></i> <strong>Stop & Think:</strong> Does this message make
+                                    sense? Is it unexpectedly urgent?</li>
+                                <li><i class="fa-solid fa-2"></i> <strong>Check the Sender:</strong> Look closely at the
+                                    email address, not just the display name.</li>
+                                <li><i class="fa-solid fa-3"></i> <strong>Hover over Links:</strong> Verify URL
+                                    destinations before you click.</li>
+                                <li><i class="fa-solid fa-4"></i> <strong>Enable MFA:</strong> Use Multi-Factor
+                                    Authentication everywhere.</li>
+                                <li><i class="fa-solid fa-5"></i> <strong>Verify Out-of-Band:</strong> Call the sender
+                                    on a known number to confirm.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TEST SECTION -->
+            <section id="test" class="section">
+                <h2>Test Your Knowledge</h2>
+                <div class="quiz-container glass-panel">
+                    <div id="quiz-intro">
+                        <h3>Are You Ready?</h3>
+                        <p>Take this simulated test to see if you can identify phishing threats effectively.</p>
+                        <button class="btn primary-btn" id="start-quiz-btn">Start Test</button>
+                    </div>
+
+                    <div id="quiz-area" class="hidden">
+                        <div class="quiz-progress">
+                            <span id="question-counter">Question 1/5</span>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="progress-fill"></div>
+                            </div>
+                        </div>
+                        <h3 id="question-text">Question goes here</h3>
+                        <div id="options-container" class="options-grid">
+                            <!-- Options injected by JS -->
+                        </div>
+                        <div id="feedback-area" class="hidden">
+                            <p id="feedback-text"></p>
+                            <button id="next-question-btn" class="btn secondary-btn">Next Question <i
+                                    class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div id="quiz-results" class="hidden">
+                        <h3>Test Complete</h3>
+                        <div class="score-display">
+                            <span id="score-text">0/5</span>
+                        </div>
+                        <p id="result-message"></p>
+                        <button id="restart-quiz-btn" class="btn primary-btn"><i class="fa-solid fa-rotate-right"></i>
+                            Retake Test</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Q&A SECTION -->
+            <section id="qa" class="section">
+                <h2>Q&A - Clear Your Doubts</h2>
+                <p class="subtitle">Have questions about phishing? Find answers below or ask our smart assistant
+                    directly.</p>
+
+                <div class="grid-layout">
+                    <!-- Ask a Question Form -->
+                    <div class="glass-panel" style="grid-column: span 2;">
+                        <h3>Ask DefendNet AI</h3>
+                        <p>Submit your doubts and get answers instantly.</p>
+                        <form id="qa-form">
+                            <div class="form-group">
+                                <label for="question">Your Doubt</label>
+                                <textarea id="question" rows="3"
+                                    placeholder="E.g., How do I check if my password has been leaked?"
+                                    required></textarea>
+                            </div>
+                            <button type="submit" class="btn primary-btn"><i class="fa-solid fa-paper-plane"></i> Get
+                                Answer</button>
+                        </form>
+
+                        <div id="ai-response-area" class="response-area hidden">
+                            <div class="response-header">
+                                <i class="fa-solid fa-robot"></i> <strong>Answer:</strong>
+                            </div>
+                            <div id="ai-response-text" class="response-text">
+                                <!-- Immediate answer appears here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Accordion -->
+                    <div class="glass-panel" style="grid-column: span 2;">
+                        <h3>Frequently Asked Questions</h3>
+                        <div class="faq-container">
+                            <div class="faq-item">
+                                <button class="faq-question">What if I clicked a phishing link?<i
+                                        class="fa-solid fa-chevron-down"></i></button>
+                                <div class="faq-answer">
+                                    <p>Disconnect from the network immediately, change your passwords on a safe device,
+                                        run a virus scan, and contact your IT department if it's a work device.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <button class="faq-question">Can I get a virus just by opening an email?<i
+                                        class="fa-solid fa-chevron-down"></i></button>
+                                <div class="faq-answer">
+                                    <p>Usually, no. Unless your email client is set to automatically load malicious
+                                        scripts/images, you usually need to click a link or download an attachment to be
+                                        compromised.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <button class="faq-question">Why did my spam filter let a phishing email through?<i
+                                        class="fa-solid fa-chevron-down"></i></button>
+                                <div class="faq-answer">
+                                    <p>Attackers constantly evolve their methods to bypass filters by using new domains,
+                                        avoiding "spammy" keywords, or hacking legitimate accounts.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Ideamap popping -->
+    <div id="ideamap-modal" class="modal hidden">
+        <div class="modal-content glass-panel">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title">Type</h3>
+            <div id="ideamap-container" class="ideamap-container">
+                <!-- Data injected by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
